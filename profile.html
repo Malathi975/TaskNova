@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskNova — Profile</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="profile">
+
+  <button id="themeToggleBtn" class="theme-toggle">🌙</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="navbar" role="navigation">
+    <div class="navbar-brand">
+      <div class="navbar-icon">📚</div>
+      <span class="navbar-title">TaskNova</span>
+    </div>
+    <div class="navbar-right">
+      <button class="btn btn-sm btn-ghost" onclick="window.location.href='dashboard.html'">← Back to Dashboard</button>
+      <button class="btn btn-sm btn-danger" onclick="logout()">🚪 Logout</button>
+    </div>
+  </nav>
+
+  <main class="page-wrapper" style="align-items: flex-start; margin-top:20px;">
+    <div class="auth-container" style="max-width: 600px; width: 100%;">
+      
+      <div class="glass-card auth-card" style="padding: 2.5rem;">
+        <div style="display:flex; align-items:center; gap: 1rem; margin-bottom: 2rem;">
+          <div class="user-avatar" id="profAvatar" style="width:64px; height:64px; font-size:2rem;">?</div>
+          <div>
+            <h2 id="profTitle" style="margin-bottom:0;">Profile</h2>
+            <p class="subtitle" style="margin-bottom:0;">Manage your account details</p>
+          </div>
+        </div>
+
+        <form id="profileForm" novalidate autocomplete="off">
+          
+          <div class="form-group">
+            <label for="profUsername">Username (Immutable)</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="profUsername" disabled style="background: var(--clr-bg); color: var(--clr-muted);" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="profEmail">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input type="email" id="profEmail" />
+            </div>
+            <p id="profEmailError" class="field-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="profPhone">Phone Number</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📱</span>
+              <input type="tel" id="profPhone" />
+            </div>
+            <p id="profPhoneError" class="field-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="updateProfileBtn">Save Changes</button>
+        </form>
+
+      </div>
+    </div>
+  </main>
+</body>
+</html>

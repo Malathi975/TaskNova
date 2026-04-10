@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskNova — Log In</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="login">
+
+  <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main class="page-wrapper">
+    <div class="auth-container">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📚</div>
+        <h1 class="brand-title">TaskNova</h1>
+        <p class="brand-subtitle">Advanced student task manager</p>
+      </div>
+
+      <div class="glass-card auth-card">
+        <h2>Welcome back 👋</h2>
+        <p class="subtitle">Log in to manage your tasks</p>
+
+        <div id="alertBox" class="alert alert-error" style="display:none;"></div>
+
+        <form id="loginForm" autocomplete="off" novalidate>
+          <div class="form-group">
+            <label for="loginUsername">Username / Email</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">👤</span>
+              <input type="text" id="loginUsername" placeholder="Enter your username or email" autocomplete="off" />
+            </div>
+            <p id="loginUsernameError" class="field-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="new-password" />
+              <button type="button" id="pwdToggleLogin" class="pwd-toggle">👁️</button>
+            </div>
+            <p id="loginPasswordError" class="field-error"></p>
+          </div>
+
+          <div style="text-align: right; margin-top: -10px; margin-bottom: 20px; font-size: var(--fs-sm);">
+            <a href="forgot.html" style="color: var(--clr-primary); text-decoration: none; font-weight: 500;">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="loginBtn">Log In</button>
+        </form>
+
+        <div class="divider"></div>
+        <p class="auth-footer">
+          Don't have an account? <a href="register.html">Create one for free →</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>

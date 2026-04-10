@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskNova — Forgot Password</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="forgot">
+
+  <button id="themeToggleBtn" class="theme-toggle">🌙</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main class="page-wrapper">
+    <div class="auth-container">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <h1 class="brand-title">TaskNova</h1>
+      </div>
+
+      <div class="glass-card auth-card">
+        <h2>Reset Password 🔑</h2>
+        <p class="subtitle">Choose a method to recover your account</p>
+
+        <div id="alertBox" class="alert alert-error" style="display:none;"></div>
+
+        <div class="reset-tabs filter-tabs" style="justify-content: center; margin-bottom: 20px;">
+          <button class="filter-tab active" id="tabEmail">📧 Email</button>
+          <button class="filter-tab" id="tabPhone">📱 SMS (Phone)</button>
+        </div>
+
+        <form id="forgotForm" autocomplete="off" novalidate>
+          <div class="form-group" id="emailGroup">
+            <label for="forgotEmail">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input type="email" id="forgotEmail" placeholder="Enter your registered email" autocomplete="off" />
+            </div>
+            <p id="forgotEmailError" class="field-error"></p>
+          </div>
+
+          <div class="form-group" id="phoneGroup" style="display: none;">
+            <label for="forgotPhone">Phone Number</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📱</span>
+              <input type="tel" id="forgotPhone" placeholder="Enter your registered phone" autocomplete="off" />
+            </div>
+            <p id="forgotPhoneError" class="field-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="sendResetBtn">Send Recovery Link / OTP</button>
+        </form>
+
+        <div class="divider"></div>
+        <p class="auth-footer"><a href="index.html">← Back to Log in</a></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

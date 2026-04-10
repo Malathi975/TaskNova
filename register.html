@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskNova — Create Account</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body data-page="register">
+
+  <button id="themeToggleBtn" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <main class="page-wrapper" style="padding: 2rem 1rem;">
+    <div class="auth-container" style="max-width: 500px;">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">📚</div>
+        <h1 class="brand-title">TaskNova</h1>
+      </div>
+
+      <div class="glass-card auth-card">
+        <h2>Create an account ✨</h2>
+        <p class="subtitle">Join and upgrade your study flow</p>
+
+        <div id="alertBox" class="alert alert-error" style="display:none;"></div>
+
+        <form id="registerForm" autocomplete="off" novalidate>
+          
+          <div class="form-group">
+            <label for="regUsername">Username</label>
+            <div class="input-wrapper">
+              <span class="input-icon">👤</span>
+              <input type="text" id="regUsername" placeholder="Choose a username" autocomplete="off" maxlength="30" />
+            </div>
+            <p id="regUsernameError" class="field-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email Address</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📧</span>
+              <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="off" />
+            </div>
+            <p id="regEmailError" class="field-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Phone Number (optional, for SMS reset)</label>
+            <div class="input-wrapper">
+              <span class="input-icon">📱</span>
+              <input type="tel" id="regPhone" placeholder="Enter phone number" autocomplete="off" />
+            </div>
+            <p id="regPhoneError" class="field-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="regPassword" placeholder="Create a password (min. 6 chars)" autocomplete="new-password" />
+              <button type="button" id="pwdToggleReg" class="pwd-toggle">👁️</button>
+            </div>
+            <div class="strength-bar"><div id="strengthFill" class="strength-fill"></div></div>
+            <p id="strengthText" class="strength-text"></p>
+            <p id="regPasswordError" class="field-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="regConfirm">Confirm Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">🔐</span>
+              <input type="password" id="regConfirm" placeholder="Repeat your password" autocomplete="new-password" />
+              <button type="button" id="pwdToggleConfirm" class="pwd-toggle">👁️</button>
+            </div>
+            <p id="regConfirmError" class="field-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="registerBtn">Create Account</button>
+        </form>
+
+        <div class="divider"></div>
+        <p class="auth-footer">Already have an account? <a href="index.html">Log in →</a></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
